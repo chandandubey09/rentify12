@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Zap, Shield, Search, ArrowRight, Star, ChevronRight, TrendingUp, MapPin, Calendar, CheckSquare } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
@@ -68,6 +68,13 @@ export default function Landing() {
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 200]);
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://unpkg.com/@splinetool/viewer@1.0.51/build/spline-viewer.js';
+    document.head.appendChild(script);
+  }, []);
+
   const handleSearch = (e) => {
     e.preventDefault();
     navigate(`/listings?q=${encodeURIComponent(query)}`);
@@ -79,81 +86,89 @@ export default function Landing() {
     <div className="min-h-screen bg-surface-light dark:bg-surface-dark overflow-hidden">
 
       {/* ── Hero ── */}
-      <section className="relative pt-32 pb-24 px-4 min-h-[90vh] flex items-center justify-center">
+      <section className="relative pt-32 pb-24 px-6 min-h-[90vh] flex items-center justify-center overflow-hidden">
         {/* Animated glowing orbs background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute inset-0 pointer-events-none">
           <motion.div 
-            animate={{ 
-              scale: [1, 1.2, 1], 
-              opacity: [0.3, 0.5, 0.3],
-              x: [0, 50, 0]
-            }}
+            animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3], x: [0, 50, 0] }}
             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-            className="absolute top-1/4 right-1/4 w-[40rem] h-[40rem] bg-brand-400/20 dark:bg-brand-600/20 rounded-full blur-[120px]" 
+            className="absolute top-1/4 left-1/4 w-[40rem] h-[40rem] bg-brand-400/20 dark:bg-brand-600/20 rounded-full blur-[120px]" 
           />
           <motion.div 
-            animate={{ 
-              scale: [1, 1.3, 1], 
-              opacity: [0.2, 0.4, 0.2],
-              x: [0, -50, 0]
-            }}
+            animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2], x: [0, -50, 0] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear", delay: 2 }}
-            className="absolute bottom-1/4 left-1/4 w-[35rem] h-[35rem] bg-orange-400/20 dark:bg-orange-800/20 rounded-full blur-[100px]" 
+            className="absolute bottom-1/4 right-1/4 w-[35rem] h-[35rem] bg-orange-400/20 dark:bg-orange-800/20 rounded-full blur-[100px]" 
           />
         </div>
 
-        <motion.div 
-          style={{ y: heroY, opacity }} 
-          initial="hidden" 
-          animate="visible" 
-          variants={containerVars}
-          className="relative z-10 w-full max-w-5xl mx-auto text-center flex flex-col items-center"
-        >
-          {/* Pill badge */}
-          <motion.div variants={itemVars} className="inline-flex items-center gap-2 px-5 py-2 rounded-full glass border-brand-500/20 text-brand-600 dark:text-brand-400 text-sm font-semibold mb-8 backdrop-blur-md">
-            <Zap size={16} className="fill-brand-500" />
-            Next-Gen AI Rental Platform
-          </motion.div>
+        <div className="relative z-10 w-full max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left: Text Content */}
+          <motion.div 
+            style={{ opacity }} 
+            initial="hidden" 
+            animate="visible" 
+            variants={containerVars}
+            className="flex flex-col items-start text-left lg:pr-10"
+          >
+            {/* Pill badge */}
+            <motion.div variants={itemVars} className="inline-flex items-center gap-2 px-5 py-2 rounded-full glass border-brand-500/20 text-brand-600 dark:text-brand-400 text-sm font-semibold mb-6 backdrop-blur-md">
+              <Zap size={16} className="fill-brand-500" />
+              Next-Gen AI Rental Platform
+            </motion.div>
 
-          <motion.h1 variants={itemVars} className="font-display text-6xl md:text-8xl font-extrabold tracking-tight text-stone-900 dark:text-white leading-[1.1] mb-8">
-            Rent Anything.<br />
-            <span className="text-gradient-brand">Smater Than Ever.</span>
-          </motion.h1>
+            <motion.h1 variants={itemVars} className="font-display text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-stone-900 dark:text-white leading-[1.1] mb-6">
+              Electronic Equipment<br />
+              <span className="text-gradient-brand">On Rent.</span>
+            </motion.h1>
 
-          <motion.p variants={itemVars} className="text-xl md:text-2xl text-stone-600 dark:text-stone-400 max-w-2xl text-center leading-relaxed mb-12 font-light">
-            The intelligent marketplace to lease tools, gadgets, vehicles, and more — from verified peers near you.
-          </motion.p>
+            <motion.p variants={itemVars} className="text-lg md:text-xl text-stone-600 dark:text-stone-400 max-w-lg leading-relaxed mb-10 font-light">
+              The intelligent marketplace to lease tools, gadgets, vehicles, and more — from verified peers near you!
+            </motion.p>
 
-          {/* Search bar */}
-          <motion.form variants={itemVars} onSubmit={handleSearch}
-            className="flex items-center gap-2 w-full max-w-2xl glass-card rounded-3xl p-2.5 focus-within:ring-4 focus-within:ring-brand-500/20 transition-all duration-300">
-            <div className="pl-4 text-stone-400">
-              <Search size={22} />
-            </div>
-            <input
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder="Search for cameras, drones, bikes..."
-              className="flex-1 bg-transparent border-none outline-none text-stone-900 dark:text-white placeholder-stone-400 text-lg py-3 px-2 w-full font-medium"
-            />
-            <button type="submit" className="btn-primary py-4 px-8 text-base shadow-lg shadow-brand-500/30">
-              Discover
-            </button>
-          </motion.form>
-
-          {/* CTA links */}
-          <motion.div variants={itemVars} className="flex flex-wrap items-center justify-center gap-6 mt-10">
-            {!user && (
-              <button onClick={demoLogin}
-                className="btn-secondary rounded-full px-6 py-2.5 text-sm font-semibold">
-                Explore Demo Account
+            {/* Search bar */}
+            <motion.form variants={itemVars} onSubmit={handleSearch}
+              className="flex items-center gap-2 w-full max-w-md glass-card rounded-2xl p-2.5 focus-within:ring-4 focus-within:ring-brand-500/20 transition-all duration-300 shadow-xl shadow-brand-500/5">
+              <div className="pl-3 text-stone-400">
+                <Search size={22} />
+              </div>
+              <input
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                placeholder="Search cameras, drones, bikes..."
+                className="flex-1 bg-transparent border-none outline-none text-stone-900 dark:text-white placeholder-stone-400 text-base py-2 px-2 w-full font-medium"
+              />
+              <button type="submit" className="btn-primary py-3 px-6 text-sm font-semibold shadow-lg shadow-brand-500/30">
+                Discover
               </button>
-            )}
-            <Link to="/listings" className="group flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">
-              Browse all categories <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+            </motion.form>
+
+            {/* CTA sub-links */}
+            <motion.div variants={itemVars} className="flex flex-wrap items-center gap-6 mt-10">
+              {!user && (
+                <button onClick={demoLogin}
+                  className="btn-secondary rounded-full px-5 py-2 text-sm font-semibold">
+                  Explore Demo Account
+                </button>
+              )}
+              <Link to="/listings" className="group flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400 hover:text-brand-600 dark:hover:text-brand-400 font-medium transition-colors">
+                Browse all categories <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
           </motion.div>
-        </motion.div>
+
+          {/* Right: 3D Object Area (Spline) */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.2, type: "spring", stiffness: 50 }}
+            className="w-full h-[500px] lg:h-[650px] relative glass-card rounded-[3rem] overflow-hidden shadow-2xl border border-stone-200/50 dark:border-stone-800/50 flex flex-col items-center justify-center p-2 bg-stone-100/50 dark:bg-stone-900/50"
+          >
+             <div className="absolute inset-0 bg-gradient-to-br from-brand-500/5 to-orange-500/5 pointer-events-none" />
+             <div className="w-full h-full relative z-10 flex items-center justify-center">
+               <spline-viewer url="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode"></spline-viewer>
+             </div>
+          </motion.div>
+        </div>
       </section>
 
       {/* ── Stats ── */}

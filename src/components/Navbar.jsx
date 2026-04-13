@@ -82,6 +82,11 @@ export default function Navbar() {
 
         {/* Right side */}
         <div className="flex items-center justify-end gap-3 flex-none">
+          {/* Call to action Button */}
+          <Link to="/post-property" className="hidden sm:inline-flex items-center justify-center px-5 py-2 rounded-full bg-brand-500 text-white font-bold text-sm shadow-md shadow-brand-500/20 hover:scale-105 hover:bg-brand-600 transition-all">
+            List Property
+          </Link>
+
           {/* Dark mode toggle */}
           <button onClick={() => setDark(!dark)}
             className="p-2.5 rounded-full text-stone-500 dark:text-stone-400 hover:bg-white dark:hover:bg-stone-800 hover:shadow-sm border border-transparent hover:border-stone-200 dark:hover:border-stone-700 transition-all duration-300">

@@ -203,6 +203,14 @@ export const CURRENT_USER = {
   totalEarnings: 24500,
 };
 
+export const ADMIN_USER = {
+  id: 'admin_1',
+  name: 'Rentify Admin',
+  email: 'admin@rentify.com',
+  avatar: 'https://i.pravatar.cc/150?img=11',
+  role: 'admin',
+};
+
 export const STATS = [
   { label: 'Active Listings', value: 3,       icon: '📦', color: 'text-brand-500' },
   { label: 'Total Bookings',  value: 12,      icon: '📅', color: 'text-blue-500'  },

@@ -21,6 +21,11 @@ import Dashboard  from './pages/Dashboard';
 import AddItem    from './pages/AddItem';
 import { Bookings, Profile } from './pages/BookingsProfile';
 
+// Admin Area
+import AdminLayout from './components/AdminLayout';
+import AdminAuth from './pages/AdminAuth';
+import AdminDashboard from './pages/AdminDashboard';
+
 export default function App() {
   return (
     <AppProvider>
@@ -56,6 +61,14 @@ export default function App() {
             <Route path="/bookings"  element={<Bookings />}  />
             <Route path="/add-item"  element={<AddItem />}   />
             <Route path="/profile"   element={<Profile />}   />
+          </Route>
+
+          {/* ── Admin Portal Pages ── */}
+          <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+          <Route path="/admin/login" element={<AdminAuth />} />
+          <Route element={<AdminLayout />}>
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/orders" element={<Navigate to="/admin/dashboard" replace />} />
           </Route>
 
           {/* Fallback */}

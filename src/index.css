@@ -30,7 +30,7 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-stone-900 to-stone-500 dark:from-white dark:to-stone-400;
   }
   .text-gradient-brand {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-orange-400;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-500 to-purple-400;
   }
   .glass {
     @apply bg-white/60 dark:bg-stone-900/60 backdrop-blur-xl border border-white/20 dark:border-stone-800/50 shadow-sm;
